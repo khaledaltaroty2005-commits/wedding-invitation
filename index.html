@@ -1,0 +1,34 @@
+<!-- قسم تأكيد الحضور RSVP -->
+<div class="rsvp-box" style="margin-top: 22px; padding: 18px; border-radius: 16px; background: rgba(250, 246, 240, 0.92); border: 1px solid rgba(212, 175, 55, 0.4);">
+  <h3 style="color: #AA841E; font-size: 18px; margin-bottom: 8px;">💌 تأكيد الحضور (RSVP)</h3>
+  <p style="font-size: 14px; color: #5C4536; margin-bottom: 14px;">
+    يسعدنا تأكيد حضوركم لمشاركتنا فرحتنا في قاعة رومانيكا جولدن جروب
+  </p>
+
+  <!-- استبدل الرابط التالي برابط نموذج Google Form الخاص بك -->
+  <a href="https://docs.google.com/forms/" target="_blank" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">
+    📝 تسجيل تأكيد الحضور في النموذج
+  </a>
+
+  <!-- إرسال تأكيد سريع عبر واتساب -->
+  <button onclick="sendWhatsAppRSVP()" class="btn btn-outline" style="width: 100%;">
+    💬 تأكيد سريع عبر واتساب
+  </button>
+</div>
+
+<script>
+  function sendWhatsAppRSVP() {
+    const name = prompt("اكتب اسمك الكريم لتأكيد الحضور:");
+    if (!name || name.trim() === "") return;
+
+    const status = confirm("اضغط (موافق) لتأكيد الحضور، أو (إلغاء) للاعتذار عن الحضور:");
+    const guests = status ? prompt("كم عدد الأفراد الحاضرين معك (شاملاً نفسك)؟", "1") : "0";
+
+    const replyText = status
+      ? `ألف مبروك لأحمد ومنار 🎉 أنا (${name.trim()}) أؤكد حضوري لحفل الزفاف في قاعة رومانيكا جولدن جروب، وعدد الحضور: (${guests || 1}).`
+      : `ألف مبروك لأحمد ومنار 💐 أنا (${name.trim()}) أعتذر لعدم تمكني من الحضور، وأتمنى لكم حياة سعيدة مليئة بالفرح.`;
+
+    // يمكنك إضافة رقم الواتساب بعد wa.me/ بصيغة دولية مثل 201xxxxxxxxx
+    window.open(`https://wa.me/?text=${encodeURIComponent(replyText)}`, "_blank");
+  }
+</script>
